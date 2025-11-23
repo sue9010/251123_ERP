@@ -5,6 +5,7 @@ from tkinter import ttk
 from config_manager import ConfigManager
 from data_manager import DataManager
 from views.company_view import CompanyView
+from views.quote_view import QuoteView # [추가됨]
 from views.settings_view import SettingsView
 
 class ERPSystem(ctk.CTk):
@@ -40,18 +41,17 @@ class ERPSystem(ctk.CTk):
         style = ttk.Style()
         style.theme_use("default")
         
-        # [수정됨] 폰트 크기 11->14, 행 높이 25->35로 변경
         style.configure("Treeview", 
                         background="#2b2b2b", 
                         foreground="white", 
                         fieldbackground="#2b2b2b", 
-                        rowheight=35,           # 행 높이 증가
-                        font=("Arial", 14))     # 본문 폰트 키움
+                        rowheight=35,
+                        font=("Arial", 14))
         
         style.configure("Treeview.Heading", 
                         background="#1f538d", 
                         foreground="white", 
-                        font=("Arial", 15, "bold")) # 헤더 폰트 키움
+                        font=("Arial", 15, "bold"))
         
         style.map("Treeview", background=[("selected", "#1f538d")])
 
@@ -81,12 +81,15 @@ class ERPSystem(ctk.CTk):
         for widget in self.main_frame.winfo_children():
             widget.destroy()
         
-        # 뷰 클래스 인스턴스 생성 및 배치
         view = view_class(self.main_frame, **kwargs)
         view.pack(fill="both", expand=True)
 
     def show_company(self):
         self.switch_view(CompanyView, data_manager=self.data_manager)
+    
+    # [수정됨] 견적 관리 뷰 연결
+    def show_quote(self):
+        self.switch_view(QuoteView, data_manager=self.data_manager)
 
     def show_settings(self):
         self.switch_view(SettingsView, config_manager=self.config_manager, data_manager=self.data_manager)
@@ -97,7 +100,6 @@ class ERPSystem(ctk.CTk):
         ctk.CTkLabel(self.main_frame, text=title, font=("Arial", 24, "bold")).pack(pady=20, anchor="w")
         ctk.CTkLabel(self.main_frame, text="개발 예정입니다.", font=("Arial", 14)).pack(pady=10)
 
-    def show_quote(self): self.show_placeholder("견적 관리")
     def show_order(self): self.show_placeholder("주문 관리")
     def show_shipment(self): self.show_placeholder("출고 관리")
     def show_rma(self): self.show_placeholder("RMA 관리")
