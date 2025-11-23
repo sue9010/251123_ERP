@@ -39,8 +39,20 @@ class ERPSystem(ctk.CTk):
     def setup_treeview_style(self):
         style = ttk.Style()
         style.theme_use("default")
-        style.configure("Treeview", background="#2b2b2b", foreground="white", fieldbackground="#2b2b2b", rowheight=25, font=("Arial", 11))
-        style.configure("Treeview.Heading", background="#1f538d", foreground="white", font=("Arial", 12, "bold"))
+        
+        # [수정됨] 폰트 크기 11->14, 행 높이 25->35로 변경
+        style.configure("Treeview", 
+                        background="#2b2b2b", 
+                        foreground="white", 
+                        fieldbackground="#2b2b2b", 
+                        rowheight=35,           # 행 높이 증가
+                        font=("Arial", 14))     # 본문 폰트 키움
+        
+        style.configure("Treeview.Heading", 
+                        background="#1f538d", 
+                        foreground="white", 
+                        font=("Arial", 15, "bold")) # 헤더 폰트 키움
+        
         style.map("Treeview", background=[("selected", "#1f538d")])
 
     def create_sidebar(self):
