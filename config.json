@@ -1,0 +1,7 @@
+{
+    "company_path": "C:/Users/sue/Desktop/vba시연/ERP/업체정보.xlsx",
+    "quote_path": "C:/Users/sue/Desktop/vba시연/ERP/견적서.xlsx",
+    "order_path": "C:/Users/sue/Desktop/vba시연/ERP/주문서.xlsx",
+    "shipment_path": "C:/Users/sue/Desktop/vba시연/ERP/출고요청서.xlsx",
+    "rma_path": "C:/Users/sue/Desktop/vba시연/ERP/RMA요청서.xlsx"
+}
